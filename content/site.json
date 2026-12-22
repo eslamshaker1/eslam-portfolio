@@ -1,0 +1,277 @@
+{
+  "settings": {
+    "name": "Eslam Mohamed Shaker Ibrahim",
+    "positioning": "Accounting & Finance / Data Analytics",
+    "location": "6th of October City, Egypt",
+    "portrait": "/assets/eslam-portrait-original.jpg",
+    "about": "I’m an accounting graduate from Deraya University and a data analyst, currently in the preparatory year for a master’s in accounting at MUST. My experience spans accounts receivable, bank reconciliation and reporting on sales and operations. I use Excel, Power BI and SQL to turn transaction and operating data into reports people can use to make decisions. I’m looking for a role in banking, accounting, finance or data analysis.",
+    "contact_line": "Open to roles in banking, accounting, finance and data analysis.",
+    "contact": {
+      "email": "Eslam040170@gmail.com",
+      "phone": "+20 122 855 8915",
+      "linkedin": "https://linkedin.com/in/eslammohamed593"
+    },
+    "experience": [
+      {
+        "role": "Freelance Data Analyst",
+        "period": "Jan 2026 to present",
+        "employer": "Mostaql · Remote",
+        "description": "Delivered 10 paid data cleaning, analysis and Power BI projects. Worked directly with clients from requirements through presentation and sign-off."
+      },
+      {
+        "role": "Data Analyst",
+        "period": "Aug 2025 to May 2026",
+        "employer": "Ashraf El Meery Office · Asyut, Egypt",
+        "description": "Prepared three management reports a month on sales and operations. Reviewed the metrics to identify areas that needed attention."
+      },
+      {
+        "role": "Data Analyst",
+        "period": "Oct 2024 to Oct 2025",
+        "employer": "KD Cow (Kuwaiti Dairy Company) · Al-Sulaibiya, Kuwait",
+        "description": "Analysed production and sales data and prepared sales reports. Used Power BI dashboards to track departmental KPIs for management."
+      },
+      {
+        "role": "Accounts Receivable Intern",
+        "period": "May 2024 to Aug 2024",
+        "employer": "InterContinental Hotels & Resorts · Cairo, Egypt",
+        "description": "Handled receivables, bank reconciliations and invoice review across three hotel properties. Monitored customer accounts and supported transaction reporting in Oracle."
+      }
+    ],
+    "training": [
+      {
+        "title": "Egyptian Banking Institute",
+        "period": "Sep to Oct 2024"
+      },
+      {
+        "title": "CIB Egypt",
+        "period": "Jun 2023"
+      },
+      {
+        "title": "Al Nowais Investments",
+        "period": "Jan 2023"
+      }
+    ],
+    "skills": [
+      {
+        "title": "Accounting & audit",
+        "description": "Financial and cost accounting, accounts receivable, bank and account reconciliation, financial reporting and analysis, budgeting, variance analysis and strategic risk analysis."
+      },
+      {
+        "title": "Data & tools",
+        "description": "Advanced Excel, VBA, Power BI, SQL, SPSS, data cleaning, dashboard design and reporting."
+      },
+      {
+        "title": "Systems",
+        "description": "Oracle (used in my hospitality internship), Odoo (university training) and accounting information systems."
+      }
+    ],
+    "education": [
+      {
+        "title": "Master’s Preparation in Accounting",
+        "school": "Misr University for Science and Technology (MUST)",
+        "period": "Since Oct 2026"
+      },
+      {
+        "title": "BBA in Accounting",
+        "school": "Deraya University · Faculty of Business Administration",
+        "period": "Jul 2026",
+        "grade": "Very Good · GPA 3.35/4.00",
+        "project": "Astera Audit Pro"
+      }
+    ],
+    "headings": {
+      "about": "About me",
+      "work": "Selected work",
+      "work_intro": "Audit, accounting systems and dashboards for business reporting.",
+      "experience": "Experience",
+      "training": "Training",
+      "skills": "Skills",
+      "education": "Education",
+      "contact": "Contact",
+      "site_label": "Portfolio",
+      "navigation_work": "Work",
+      "navigation_experience": "Experience",
+      "navigation_contact": "Contact",
+      "work_label": "Portfolio",
+      "experience_label": "Career",
+      "skills_label": "Capabilities",
+      "education_label": "Academic background",
+      "email_button": "Email me"
+    },
+    "meta_description": "Portfolio of Eslam Mohamed Shaker Ibrahim, an accounting graduate and data analyst in Egypt. Selected work in audit, accounting systems and business reporting."
+  },
+  "projects": [
+    {
+      "title": "Astera Audit Pro",
+      "category": "Audit & strategic risk",
+      "summary": "A bilingual platform for enterprise audit and risk analysis.",
+      "body": "I built Astera to see how financial, economic and business risks affect an overall risk score. I brought together measures like debt and liquidity, supply chain and regulatory risks, and internal controls, then added a risk radar, forecasting and live monitoring in English and Arabic. The view shown here places overall risk in the moderate range.",
+      "featured": true,
+      "image": "/assets/astera-risk-overview.jpg",
+      "image_alt": "Astera Audit Pro’s strategic risk overview, with the risk score, forecast and stability metrics.",
+      "gallery": [
+        {
+          "image": "/assets/astera-financial-variables.jpg",
+          "label": "Financial risk"
+        },
+        {
+          "image": "/assets/astera-business-variables.jpg",
+          "label": "Business factors"
+        },
+        {
+          "image": "/assets/astera-economic-indicators.jpg",
+          "label": "Economic indicators"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Strategic risk",
+          "value": "46/100"
+        },
+        {
+          "label": "Predictive risk index",
+          "value": "48%"
+        },
+        {
+          "label": "Financial stability",
+          "value": "61%"
+        }
+      ]
+    },
+    {
+      "title": "Point of sale and payroll",
+      "category": "Accounting systems · Excel & VBA",
+      "summary": "Two Excel systems for sales and wages.",
+      "body": "I built a point-of-sale system to track sales, manage inventory and issue receipts automatically. I also built a payroll system to maintain employee records and track pay and deductions. Both systems are in use.",
+      "labels": [
+        "Point of sale",
+        "Payroll"
+      ]
+    },
+    {
+      "title": "Almerry Foundation for Information Security",
+      "category": "Financial reporting · Power BI",
+      "summary": "A dashboard for transactions, inventory and profit.",
+      "body": "I brought revenue, expenses, salaries, supplier credit and customer debit balances into one Power BI report. It also tracks inventory and outgoing transactions, so the foundation can review profit after expenses alongside day-to-day activity.",
+      "metrics": [
+        {
+          "label": "Transaction volume",
+          "value": "569.92K"
+        },
+        {
+          "label": "Profit after expenses",
+          "value": "490.92K"
+        },
+        {
+          "label": "Customers",
+          "value": "27"
+        },
+        {
+          "label": "Inventory items",
+          "value": "51"
+        }
+      ]
+    },
+    {
+      "title": "Forecast Benefits",
+      "category": "Budget & variance analysis · Power BI",
+      "summary": "A portfolio view of forecast costs, benefits and budget variances.",
+      "body": "I compared forecast costs against the baseline, flagged projects over and under budget, and tracked forecast benefits by alignment level. I broke down capital costs, expenses and labour. Labour and expenses were the main cost drivers, and Active Directory Integration was the furthest over budget.",
+      "metrics": [
+        {
+          "label": "Forecast benefit",
+          "value": "1.4B"
+        },
+        {
+          "label": "Forecast cost",
+          "value": "956M"
+        }
+      ]
+    },
+    {
+      "title": "SaaS performance",
+      "category": "Subscription analytics",
+      "summary": "Monthly recurring revenue, churn and customer trends in one view.",
+      "body": "I built a dashboard that puts recurring revenue growth and expansion revenue next to customer counts, churn and retention. It makes it possible to see that monthly recurring revenue grew while gross volume fell by 10%.",
+      "metrics": [
+        {
+          "label": "Gross volume",
+          "value": "$470.8K"
+        },
+        {
+          "label": "MRR growth",
+          "value": "$479.5K"
+        },
+        {
+          "label": "Active customers",
+          "value": "94,990"
+        },
+        {
+          "label": "Churn",
+          "value": "50.65%"
+        },
+        {
+          "label": "Revenue retention",
+          "value": "43.42%"
+        },
+        {
+          "label": "Expansion revenue",
+          "value": "$208.2K"
+        }
+      ]
+    },
+    {
+      "title": "Performance of Medicine",
+      "category": "Commercial reporting",
+      "summary": "Pharmaceutical sales and market expansion by destination.",
+      "body": "I built a dashboard to compare pharmaceutical revenue by brand, company and destination country. It tracks expansion across markets and shows Lyrica as the top brand by revenue.",
+      "metrics": [
+        {
+          "label": "Lyrica revenue",
+          "value": "193M"
+        },
+        {
+          "label": "Average revenue",
+          "value": "103.17K"
+        },
+        {
+          "label": "Countries",
+          "value": "59"
+        }
+      ]
+    },
+    {
+      "title": "HR attrition analytics",
+      "category": "Workforce reporting · Power BI",
+      "summary": "A breakdown of employee departures across workforce groups.",
+      "body": "I built a Power BI dashboard to answer where departures were concentrated. It breaks down attrition by department, salary band, ethnicity and distance from work, so HR can compare groups without relying on a single overall count.",
+      "metrics": [
+        {
+          "label": "Employees",
+          "value": "1,470"
+        },
+        {
+          "label": "Leavers",
+          "value": "237"
+        },
+        {
+          "label": "Average age",
+          "value": "29"
+        }
+      ]
+    },
+    {
+      "title": "Tagiin digital transformation",
+      "category": "Restaurant operations",
+      "summary": "Online ordering and operating tools for a traditional restaurant.",
+      "body": "I built an ordering website for Tagiin and added AI automation for daily tasks, a CRM for customer records and analytics for performance tracking. I presented the work at Deraya University as a case study in bringing a restaurant’s operations online.",
+      "labels": [
+        "Online ordering",
+        "Automation",
+        "CRM",
+        "Analytics"
+      ],
+      "wide": true
+    }
+  ]
+}

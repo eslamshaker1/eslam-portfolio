@@ -1,0 +1,139 @@
+backend:
+  name: turbo-github
+  turbo_site_id: REPLACE_WITH_TURBO_SITE_UUID
+  branch: main
+
+publish_mode: simple
+media_folder: assets
+public_folder: /assets
+
+collections:
+  - name: portfolio
+    label: Portfolio
+    files:
+      - name: site
+        label: Public website
+        file: content/site.json
+        format: json
+        fields:
+          - name: settings
+            label: Profile and site settings
+            widget: object
+            collapsed: true
+            fields:
+              - { name: name, label: Full name, widget: string }
+              - { name: positioning, label: Positioning line, widget: string }
+              - { name: location, label: Location, widget: string, required: false }
+              - { name: portrait, label: Portrait, widget: image, required: false, hint: 'Upload a PNG, JPEG, WebP, AVIF or GIF.' }
+              - { name: about, label: About me, widget: text }
+              - { name: contact_line, label: Footer introduction, widget: string, required: false }
+              - { name: meta_description, label: Search preview description, widget: text, required: false }
+              - name: contact
+                label: Public contact details (not admin login)
+                widget: object
+                fields:
+                  - { name: email, label: Public email, widget: string, required: false }
+                  - { name: phone, label: Public phone with country code, widget: string, required: false }
+                  - { name: linkedin, label: Public LinkedIn profile URL (HTTPS), widget: string, required: false }
+              - name: headings
+                label: Section headings
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: about, label: About heading, widget: string }
+                  - { name: work, label: Work heading, widget: string }
+                  - { name: work_intro, label: Work introduction, widget: string, required: false }
+                  - { name: experience, label: Experience heading, widget: string }
+                  - { name: training, label: Training heading, widget: string }
+                  - { name: skills, label: Skills heading, widget: string }
+                  - { name: education, label: Education heading, widget: string }
+                  - { name: contact, label: Contact heading, widget: string }
+                  - { name: site_label, label: Header brand label, widget: string }
+                  - { name: navigation_work, label: Work navigation label, widget: string }
+                  - { name: navigation_experience, label: Experience navigation label, widget: string }
+                  - { name: navigation_contact, label: Contact navigation label, widget: string }
+                  - { name: work_label, label: Work section eyebrow, widget: string }
+                  - { name: experience_label, label: Experience section eyebrow, widget: string }
+                  - { name: skills_label, label: Skills section eyebrow, widget: string }
+                  - { name: education_label, label: Education section eyebrow, widget: string }
+                  - { name: email_button, label: Email button label, widget: string }
+              - name: experience
+                label: Experience
+                widget: list
+                required: false
+                collapsed: true
+                summary: '{{fields.role}} | {{fields.employer}}'
+                fields:
+                  - { name: role, label: Role, widget: string }
+                  - { name: employer, label: Employer and location, widget: string }
+                  - { name: period, label: Dates, widget: string }
+                  - { name: description, label: Description, widget: text }
+              - name: training
+                label: Training
+                widget: list
+                required: false
+                collapsed: true
+                summary: '{{fields.title}}'
+                fields:
+                  - { name: title, label: Provider, widget: string }
+                  - { name: period, label: Dates, widget: string }
+              - name: skills
+                label: Skills groups
+                widget: list
+                required: false
+                collapsed: true
+                summary: '{{fields.title}}'
+                fields:
+                  - { name: title, label: Group name, widget: string }
+                  - { name: description, label: Skills, widget: text }
+              - name: education
+                label: Education entries
+                widget: list
+                required: false
+                collapsed: true
+                summary: '{{fields.title}}'
+                fields:
+                  - { name: title, label: Qualification, widget: string }
+                  - { name: school, label: University, widget: string }
+                  - { name: period, label: Dates, widget: string }
+                  - { name: grade, label: Grade, widget: string, required: false }
+                  - { name: project, label: Graduation project title, widget: string, required: false, hint: 'Use the exact title of a portfolio project to link to its card.' }
+          - name: projects
+            label: Projects (drag to change display order)
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.title}}'
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: category, label: Category, widget: string }
+              - { name: summary, label: One-line summary, widget: string }
+              - { name: body, label: Project description, widget: text }
+              - { name: image, label: Main screenshot, widget: image, required: false, hint: 'Upload a PNG, JPEG, WebP, AVIF or GIF. Leave blank if you do not have a screenshot.' }
+              - { name: image_alt, label: Describe the main screenshot, widget: string, required: false }
+              - { name: featured, label: Use featured layout with gallery, widget: boolean, default: false, required: false }
+              - { name: wide, label: Use wide text layout, widget: boolean, default: false, required: false }
+              - name: gallery
+                label: Additional screenshots (featured layout)
+                widget: list
+                required: false
+                collapsed: true
+                summary: '{{fields.label}}'
+                fields:
+                  - { name: image, label: Screenshot, widget: image }
+                  - { name: label, label: Screenshot label, widget: string }
+              - name: metrics
+                label: Metrics
+                widget: list
+                required: false
+                collapsed: true
+                summary: '{{fields.label}} | {{fields.value}}'
+                fields:
+                  - { name: label, label: Metric name, widget: string }
+                  - { name: value, label: Display value (include units if known), widget: string }
+              - name: labels
+                label: Short feature labels (shown when there are no metrics)
+                widget: list
+                required: false
+                collapsed: true
+                field: { name: label, label: Feature, widget: string }
