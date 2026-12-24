@@ -17,6 +17,6 @@ Test with a reversible edit before sharing your link. Confirm the signed-in edit
 
 ## What is private
 
-Only the signed-in Turbo account with access to this site can use the editor; the static `/admin/` **sign-in screen** is reachable by URL by default. The public portfolio, its JSON and the images are intended to be seen by recruiters. The public page makes no CDN requests. Only the editor loads a pinned Decap CMS script from jsDelivr and uses Turbo for sign-in.
+Only the signed-in Turbo account with access to this site can use the editor; the static `/admin/` **sign-in screen** is reachable by URL by default. The public portfolio, its JSON and the images are intended to be seen by recruiters. The public page makes no CDN requests. Only the editor loads the pinned Decap CMS script, served from this site at `/admin/decap-cms-3.20.0.js`, and uses Turbo for sign-in.
 
 If the sign-in screen itself must be hidden, add [Cloudflare Access application rules](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/app-paths/) on a Cloudflare-managed domain for both `/admin` and `/admin/*`, allowing only your account. Make sure the Pages origin and any preview addresses cannot still serve an unprotected copy of `/admin/` before calling the path private. Do not apply an Access rule to the public portfolio itself. Turbo access is still required to edit.
