@@ -1,21 +1,26 @@
 (() => {
   'use strict';
-  const select = selector => document.querySelector(selector);
-  const text = value => typeof value === 'string' ? value.trim() : '';
-  const list = value => Array.isArray(value) ? value.filter(item => item != null) : [];
-  const element = (tag, className, value) => {
-    const el = document.createElement(tag);
-    if (className) el.className = className;
-    if (value) el.textContent = value;
-    return el;
-  };
-  const update = (selector, value) => { select(selector).textContent = text(value); };
-  const replace = (selector, nodes) => select(selector).replaceChildren(...nodes);
-  const optional = (tag, cls, value) => text(value) ? element(tag, cls, text(value)) : null;
-  const append = (parent, ...nodes) => parent.append(...nodes.filter(Boolean));
-  const slug = name => text(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'project';
 
-  // CMS image paths live under assets/. Reject remote URLs and non-image targets.
+  const $ = selector => document.querySelector(selector);
+  const text = value => (typeof value === 'string' ? value.trim() : '');
+  const list = value => (Array.isArray(value) ? value.filter(item => item != null) : []);
+
+  const el = (tag, className, value) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (value) node.textContent = value;
+    return node;
+  };
+
+  const append = (parent, ...nodes) => {
+    if (parent) parent.append(...nodes.filter(Boolean));
+    return parent;
+  };
+
+  const slug = name =>
+    text(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item';
+
+  // CMS image paths live under assets/. Reject remote URLs and traversal.
   function asset(value) {
     const path = text(value).replace(/^\.?\//, '');
     if (!/^assets\/(?:[^/]+\/)*[^/]+\.(?:avif|gif|jpe?g|png|webp)$/i.test(path)) return '';
@@ -23,225 +28,345 @@
     if (parts.some(part => part === '.' || part === '..' || /[\\?#%\u0000-\u001f]/.test(part))) return '';
     return parts.map(encodeURIComponent).join('/');
   }
-  function image(path, alt, onError) {
-    const img = element('img');
-    img.alt = alt;
-    img.decoding = 'async';
-    img.addEventListener('error', onError, { once: true });
-    img.src = path;
-    return img;
-  }
-  function contactLinks(values, emailLabel) {
-    const candidates = [];
-    const email = text(values?.email);
-    if (/^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(email)) candidates.push(['mailto:' + email, emailLabel || 'Email me', email]);
-    const phone = text(values?.phone);
-    if (/^\+?[\d .()-]+$/.test(phone) && phone.replace(/\D/g, '').length >= 7) {
-      candidates.push(['tel:' + phone.replace(/[^\d+]/g, ''), phone, phone]);
-    }
-    try {
-      const linkedin = new URL(text(values?.linkedin));
-      if (linkedin.protocol === 'https:' && ['linkedin.com', 'www.linkedin.com'].includes(linkedin.hostname) && !linkedin.username && !linkedin.password) {
-        candidates.push([linkedin.href, 'LinkedIn', 'LinkedIn']);
-      }
-    } catch { /* No optional LinkedIn URL. */ }
-    return candidates;
-  }
-  function link(href, label, cls, arrow = false) {
-    const a = element('a', cls, label);
-    a.href = href;
-    if (arrow) {
-      const mark = element('span', 'arrow', '↗');
-      mark.setAttribute('aria-hidden', 'true');
-      a.append(' ', mark);
-    }
-    return a;
-  }
-  function metrics(items, cls = '') {
-    const rows = list(items).filter(item => text(item.label) && text(item.value));
-    if (!rows.length) return null;
-    const dl = element('dl', `metrics ${cls}`.trim());
-    for (const row of rows) {
-      const item = element('div');
-      append(item, element('dt', '', text(row.label)), element('dd', '', text(row.value)));
-      dl.append(item);
-    }
-    return dl;
-  }
-  function card(project, id) {
-    const title = text(project.title);
-    const large = project.featured === true;
-    const section = element('article', `project${large ? ' featured' : project.wide === true ? ' wide' : ''}`);
-    section.setAttribute('aria-labelledby', id);
-    const body = element('div', 'project-body');
-    const heading = element('h3', '', title);
-    heading.id = id;
-    append(body, optional('p', 'eyebrow', project.category), heading,
-      optional('p', 'summary', project.summary), optional('p', '', project.body));
-    const media = element('div', large ? 'astera-gallery' : 'project-media');
-    media.id = 'screenshot-' + id.replace(/^project-/, '');
-    media.dataset.screenshotSlot = id.replace(/^project-/, '');
-    const heroPath = asset(project.image);
-    if (heroPath) {
-      if (large) {
-        const shot = link(heroPath, '', 'lead-image');
-        shot.setAttribute('aria-label', `Open ${title} screenshot at full size`);
-        shot.append(image(heroPath, text(project.image_alt) || `${title} screenshot`, () => {
-          shot.remove();
-          if (!media.children.length) section.classList.add('no-media');
-        }));
-        media.append(shot);
-      } else {
-        const img = image(heroPath, text(project.image_alt) || `${title} screenshot`, () => img.remove());
-        img.loading = 'lazy';
-        media.append(img);
-      }
-    }
-    const gallery = large ? element('ul', 'thumbnails') : null;
-    if (gallery) {
-      gallery.setAttribute('aria-label', `More ${title} screenshots`);
-      for (const entry of list(project.gallery)) {
-        const path = asset(entry.image);
-        if (!path) continue;
-        const row = element('li');
-        const shot = link(path, '');
-        append(shot, image(path, '', () => {
-          row.remove();
-          if (!gallery.children.length) gallery.remove();
-        }), element('span', '', text(entry.label) || `${title} screenshot`));
-        row.append(shot);
-        gallery.append(row);
-      }
-    }
-    const numbers = metrics(project.metrics, large ? 'astera-metrics' : '');
-    const labels = list(project.labels).map(text).filter(Boolean);
-    const strip = !numbers && labels.length ? element('div', 'text-strip') : null;
-    if (strip) {
-      append(strip, ...labels.map(label => element('span', '', label)));
-      if (!large && project.wide !== true && !heroPath) section.classList.add('with-feature-footer');
-    }
-    append(large ? body : media, numbers, strip);
-    if (large && !media.children.length) section.classList.add('no-media');
-    append(section, body, media, gallery?.children.length ? gallery : null);
-    return section;
-  }
-  function render(data) {
-    if (!data || typeof data.settings !== 'object' || !text(data.settings?.name) || !Array.isArray(data.projects)) {
-      throw new Error('The portfolio content is missing its settings or project list.');
-    }
-    const s = data.settings;
-    const h = s.headings || {};
-    const destinations = contactLinks(s.contact, text(h.email_button));
-    const ids = new Map();
-    const existing = new Set();
-    const work = list(data.projects).filter(p => text(p.title)).map(p => {
-      const base = 'project-' + slug(p.title);
-      let id = base;
-      for (let i = 2; existing.has(id); i++) id = base + '-' + i;
-      existing.add(id);
-      ids.set(text(p.title).toLowerCase(), id);
-      return card(p, id);
-    });
-    const experience = list(s.experience).map(row => {
-      const li = element('li');
-      append(li, optional('p', 'role-date', row.period), optional('h3', '', row.role),
-        optional('p', 'employer', row.employer), optional('p', '', row.description));
-      return li;
-    });
-    const training = list(s.training).map(row => {
-      const li = element('li');
-      append(li, optional('span', '', row.title), optional('span', 'period', row.period));
-      return li;
-    });
-    const skills = list(s.skills).map(row => {
-      const item = element('div');
-      append(item, element('dt', '', text(row.title)), element('dd', '', text(row.description)));
-      return item;
-    });
-    const degrees = list(s.education).map(row => {
-      const degree = element('div', 'degree');
-      append(degree, optional('h3', '', row.title), optional('p', '', row.school),
-        optional('p', 'role-date', row.period), optional('p', 'grade', row.grade));
-      if (text(row.project)) {
-        const note = element('p', 'degree-project', 'Graduation project:');
-        const id = ids.get(text(row.project).toLowerCase());
-        note.append(' ', id ? link('#' + id, text(row.project)) : text(row.project));
-        degree.append(note);
-      }
-      return degree;
-    });
-    const portraitPath = asset(s.portrait);
-    const portrait = select('#portrait');
-    if (portraitPath) {
-      portrait.hidden = false;
-      const existingPortrait = portrait.querySelector('img');
-      if (existingPortrait?.getAttribute('src') === portraitPath && existingPortrait.naturalWidth) {
-        existingPortrait.alt = `Portrait of ${text(s.name)}`;
-      } else {
-        portrait.replaceChildren(image(portraitPath, `Portrait of ${text(s.name)}`, () => { portrait.hidden = true; }));
-      }
-    } else {
-      portrait.hidden = true;
-      portrait.replaceChildren();
-    }
-    document.title = `${text(s.name)} | ${text(s.positioning)}`;
-    select('meta[name="description"]').content = text(s.meta_description) || text(s.positioning);
-    update('.identity > span:last-child', h.site_label || 'Portfolio');
-    update('.topline nav a[href="#work"]', h.navigation_work || 'Work');
-    update('.topline nav a[href="#experience"]', h.navigation_experience || 'Experience');
-    update('.topline nav a[href="#contact"]', h.navigation_contact || 'Contact');
-    update('#work .section-head > .eyebrow', h.work_label || 'Portfolio');
-    update('#experience .section-head > .eyebrow', h.experience_label || 'Career');
-    update('#skills .section-head > .eyebrow', h.skills_label || 'Capabilities');
-    update('#education .section-head > .eyebrow', h.education_label || 'Academic background');
-    update('.hero h1', s.name);
-    const names = text(s.name).split(/\s+/);
-    update('.monogram', names[0][0] + (names[Math.max(1, names.length - 2)]?.[0] || ''));
-    update('.positioning', s.positioning);
-    const location = select('.hero-label');
-    const rule = element('span');
-    rule.setAttribute('aria-hidden', 'true');
-    location.replaceChildren(rule, text(s.location));
-    location.hidden = !text(s.location);
-    replace('.contact-links', destinations.map(([href, label], index) => {
-      const li = element('li');
-      li.append(link(href, label, href.startsWith('mailto:') || index === 0 ? 'button button-primary' : 'button', !href.startsWith('tel:')));
-      return li;
-    }));
-    update('.intro > p', s.about);
-    update('#intro-title', h.about || 'About me');
-    update('#work-title', h.work || 'Selected work');
-    update('#work .section-head > p:not(.eyebrow)', h.work_intro);
-    update('#experience-title', h.experience || 'Experience');
-    update('.training h3', h.training || 'Training');
-    update('#skills-title', h.skills || 'Skills');
-    update('#education-title', h.education || 'Education');
-    update('.footer .eyebrow', h.contact || 'Contact');
-    update('#contact-title', s.name);
-    update('.footer p:not(.eyebrow)', s.contact_line);
-    replace('.project-grid', work);
-    replace('.timeline', experience);
-    replace('.training ul', training);
-    select('.training').hidden = !training.length;
-    replace('.skill-list', skills);
-    replace('#education .degrees', degrees);
-    replace('.footer address', destinations.map(([href, , label]) => link(href, label, '', href.startsWith('https:'))));
-    document.documentElement.dataset.contentSource = 'json';
+
+  function setText(selector, value) {
+    const node = $(selector);
+    if (node && text(value)) node.textContent = text(value);
   }
 
-  document.documentElement.dataset.contentSource = 'fallback';
-  const portrait = select('#portrait');
-  const fallbackPortrait = portrait.querySelector('img');
-  const hideMissing = () => { portrait.hidden = true; };
-  fallbackPortrait.addEventListener('error', hideMissing, { once: true });
-  if (fallbackPortrait.complete && !fallbackPortrait.naturalWidth) hideMissing();
-  // The existing HTML is a complete offline and no-JavaScript snapshot.
-  if (location.protocol === 'file:') return;
-  fetch('content/site.json', { cache: 'no-cache' })
-    .then(response => {
-      if (!response.ok) throw new Error('Portfolio content unavailable.');
-      return response.json();
-    })
+  function metrics(items) {
+    const rows = list(items).filter(item => text(item.label) && text(item.value));
+    if (!rows.length) return null;
+    const dl = el('dl', 'metrics');
+    rows.forEach(row => {
+      const wrap = el('div');
+      append(wrap, el('dt', '', text(row.label)), el('dd', '', text(row.value)));
+      dl.append(wrap);
+    });
+    return dl;
+  }
+
+  function labels(items) {
+    const rows = list(items).map(text).filter(Boolean);
+    if (!rows.length) return null;
+    const ul = el('ul', 'labels');
+    rows.forEach(item => ul.append(el('li', '', item)));
+    return ul;
+  }
+
+  function shot(path, alt, className) {
+    const src = asset(path);
+    if (!src) return null;
+    const link = el('a', className || 'shot');
+    link.href = src;
+    link.setAttribute('aria-label', text(alt) || 'Open the screenshot at full size');
+    const img = el('img');
+    img.src = src;
+    img.alt = text(alt);
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    link.append(img);
+    return link;
+  }
+
+  function projectCard(project, index) {
+    const title = text(project.title);
+    const id = `project-${slug(title) || index}`;
+    const featured = project.featured === true;
+    const article = el('article', `project${featured ? ' featured' : ''}${project.wide === true ? ' wide' : ''}`);
+    article.setAttribute('aria-labelledby', id);
+
+    const heading = el('h3', '', title);
+    heading.id = id;
+
+    const copy = el('div', 'project-copy');
+    append(
+      copy,
+      text(project.category) ? el('p', 'eyebrow', text(project.category)) : null,
+      heading,
+      text(project.summary) ? el('p', 'summary', text(project.summary)) : null,
+      text(project.body) ? el('p', 'body', text(project.body)) : null,
+      metrics(project.metrics),
+      labels(project.labels)
+    );
+
+    if (!featured) {
+      append(article, copy, shot(project.image, project.image_alt));
+      return article;
+    }
+
+    const top = el('div', 'project-top');
+    const media = el('div', 'project-media');
+    const lead = shot(project.image, project.image_alt, 'shot lead');
+    append(media, lead);
+
+    const gallery = list(project.gallery).filter(item => asset(item.image));
+    if (gallery.length) {
+      const thumbs = el('ul', 'thumbs');
+      gallery.forEach(item => {
+        const src = asset(item.image);
+        const li = el('li');
+        const link = el('a');
+        link.href = src;
+        const img = el('img');
+        img.src = src;
+        img.alt = '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        append(link, img, el('span', '', text(item.label)));
+        li.append(link);
+        thumbs.append(li);
+      });
+      media.append(thumbs);
+    }
+
+    append(top, copy, media);
+    article.append(top);
+    return article;
+  }
+
+  function entryRow(item, current) {
+    const wrap = el('article', `entry${current ? ' entry--current' : ''}`);
+    append(
+      wrap,
+      el('h3', '', text(item.role) || text(item.title)),
+      text(item.employer) || text(item.provider) ? el('p', 'meta', text(item.employer) || text(item.provider)) : null,
+      text(item.description) ? el('p', 'desc', text(item.description)) : null,
+      text(item.period) ? el('p', 'when', text(item.period)) : null
+    );
+    return wrap;
+  }
+
+  function eduCard(item) {
+    const card = el('article', 'edu');
+    const row = el('div', 'row');
+    if (text(item.period)) row.append(el('span', 'pill', text(item.period)));
+    if (text(item.grade)) row.append(el('span', 'pill pill--grade', text(item.grade)));
+    if (text(item.project)) row.append(el('span', 'pill', `Project: ${text(item.project)}`));
+    append(
+      card,
+      el('h3', '', text(item.title)),
+      text(item.school) ? el('p', 'school', text(item.school)) : null,
+      row.childElementCount ? row : null,
+      text(item.note) ? el('p', 'desc', text(item.note)) : null
+    );
+    return card;
+  }
+
+  function contactLinks(values, emailLabel) {
+    const wrap = el('div', 'contact-links');
+    const email = text(values.email);
+    if (/^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(email)) {
+      const link = el('a', 'cta', emailLabel || 'Email me');
+      link.href = `mailto:${email}`;
+      const arrow = el('span', 'arrow', '\u2197');
+      arrow.setAttribute('aria-hidden', 'true');
+      link.append(' ', arrow);
+      wrap.append(link);
+    }
+    const phone = text(values.phone);
+    if (/^\+?[\d .()-]+$/.test(phone) && phone.replace(/\D/g, '').length >= 7) {
+      const link = el('a', 'ghost', phone);
+      link.href = `tel:${phone.replace(/[^\d+]/g, '')}`;
+      wrap.append(link);
+    }
+    try {
+      const url = new URL(text(values.linkedin));
+      if (url.protocol === 'https:' && ['linkedin.com', 'www.linkedin.com'].includes(url.hostname) && !url.username && !url.password) {
+        const link = el('a', 'ghost', 'LinkedIn \u2197');
+        link.href = url.href;
+        link.rel = 'noopener';
+        wrap.append(link);
+      }
+    } catch {
+      /* No optional LinkedIn URL. */
+    }
+    return wrap;
+  }
+
+  /* ---------- hero ---------- */
+
+  function clock() {
+    const node = $('#clock');
+    if (!node) return;
+    const render = () => {
+      const time = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Africa/Cairo',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(new Date());
+      node.textContent = `Cairo ${time}`;
+    };
+    render();
+    setInterval(render, 30000);
+  }
+
+  function placeholderSlot() {
+    const figure = $('#portrait');
+    if (!figure) return;
+    figure.replaceChildren();
+    const slot = el('div', 'portrait-slot');
+    append(
+      slot,
+      el('strong', '', 'Portrait slot'),
+      el('span', '', 'assets/portrait.png'),
+      el('span', '', '1200 \u00d7 1600 px \u00b7 transparent PNG')
+    );
+    slot.setAttribute('role', 'img');
+    slot.setAttribute('aria-label', 'Portrait placeholder: add assets/portrait.png at 1200 by 1600 pixels with a transparent background.');
+    figure.append(slot);
+  }
+
+  function portrait(settings) {
+    const figure = $('#portrait');
+    if (!figure) return;
+    const img = figure.querySelector('img');
+    const candidates = [asset(settings.portrait), asset('assets/portrait.png'), asset(settings.portrait_fallback)].filter(Boolean);
+    const unique = [...new Set(candidates)];
+    if (!unique.length || !img) {
+      placeholderSlot();
+      return;
+    }
+    let index = 0;
+    const tryNext = () => {
+      index += 1;
+      if (index >= unique.length) {
+        placeholderSlot();
+        return;
+      }
+      img.src = unique[index];
+    };
+    img.addEventListener('error', tryNext);
+    img.src = unique[0];
+  }
+
+  function hero(settings) {
+    const caps = $('#hero-caps');
+    if (caps) {
+      const rows = list(settings.hero_caps).map(text).filter(Boolean);
+      if (rows.length) caps.replaceChildren(...rows.map(row => el('span', '', row)));
+    }
+    const counter = settings.hero_counter || {};
+    setText('#counter-value', counter.value);
+    setText('#counter-label', counter.label);
+    setText('#hero-intro', settings.hero_intro);
+    setText('#hero-word', settings.hero_word);
+    setText('#hero-name', settings.name);
+    setText('#hero-role', settings.positioning);
+    setText('#availability', settings.availability);
+    setText('#brand-label', settings.headings && settings.headings.site_label);
+    setText('#cta-label', settings.hero_cta_label);
+    setText('#cta-secondary', settings.hero_secondary_label);
+    if (text(settings.location)) {
+      const label = $('#hero-location');
+      if (label) label.textContent = `${text(settings.location)} \u2014 available for work`;
+    }
+    const note = $('#hero-note');
+    if (note && text(settings.hero_note)) {
+      note.replaceChildren(el('strong', '', text(settings.hero_note)));
+      if (text(settings.hero_note_body)) note.append(text(settings.hero_note_body));
+    }
+    const secondary = $('#cta-secondary');
+    const email = settings.contact && text(settings.contact.email);
+    if (secondary && email) secondary.href = `mailto:${email}`;
+    portrait(settings);
+  }
+
+  /* ---------- render ---------- */
+
+  function render(data) {
+    const settings = data.settings || {};
+    const headings = settings.headings || {};
+
+    hero(settings);
+
+    setText('#about-text', settings.about);
+    setText('#contact-line', settings.contact_line);
+    if (text(headings.work)) setText('#work-title', headings.work);
+    if (text(headings.work_intro)) setText('.section-head .lede', headings.work_intro);
+    if (text(headings.about)) {
+      const label = $('#about .eyebrow');
+      if (label) label.textContent = `01 \u2014 ${text(headings.about)}`;
+    }
+    if (text(settings.meta_description)) {
+      const meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute('content', text(settings.meta_description));
+    }
+
+    const projects = $('#projects');
+    if (projects) projects.replaceChildren(...list(data.projects).map(projectCard));
+
+    const employment = $('#employment');
+    if (employment) {
+      employment.replaceChildren(...list(settings.employment).map((item, i) => entryRow(item, i === 0)));
+    }
+    const placements = $('#placements');
+    if (placements) placements.replaceChildren(...list(settings.placements).map(item => entryRow(item, false)));
+    setText('#employment-note', settings.employment_note);
+
+    const chips = $('#chips');
+    if (chips) chips.replaceChildren(...list(settings.skill_chips).map(text).filter(Boolean).map(item => el('li', '', item)));
+
+    const skillGrid = $('#skill-grid');
+    if (skillGrid) {
+      skillGrid.replaceChildren(
+        ...list(settings.skills).map(item => {
+          const block = el('div', 'skill');
+          append(block, el('h3', '', text(item.title)), text(item.description) ? el('p', '', text(item.description)) : null);
+          return block;
+        })
+      );
+    }
+
+    const eduGrid = $('#edu-grid');
+    if (eduGrid) eduGrid.replaceChildren(...list(settings.education).map(eduCard));
+
+    const certs = $('#certs');
+    if (certs) {
+      certs.replaceChildren(
+        ...list(settings.certifications).map(item => {
+          const row = el('li');
+          const left = el('span');
+          append(left, el('span', 'name', text(item.title) || text(item.provider)));
+          if (text(item.title) && text(item.provider)) {
+            left.append(' ', el('span', 'provider', `\u00b7 ${text(item.provider)}`));
+          }
+          append(row, left, el('span', 'when', text(item.period)));
+          return row;
+        })
+      );
+    }
+
+    const links = $('#contact-links');
+    if (links && settings.contact) {
+      links.replaceChildren(...contactLinks(settings.contact, headings.email_button).childNodes);
+    }
+
+    const year = $('#year');
+    if (year) year.textContent = String(new Date().getFullYear());
+  }
+
+  function topbarState() {
+    const bar = $('.topbar');
+    if (!bar) return;
+    const update = () => bar.classList.toggle('is-stuck', window.scrollY > 24);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+
+  clock();
+  topbarState();
+
+  const source = window.__PORTFOLIO_DATA__
+    ? Promise.resolve(window.__PORTFOLIO_DATA__)
+    : fetch('content/site.json', { cache: 'no-cache' }).then(response =>
+        response.ok ? response.json() : Promise.reject(new Error('no content'))
+      );
+
+  source
     .then(render)
-    .catch(() => { /* Leave the static snapshot in place. */ });
+    .catch(() => {
+      /* The static snapshot in index.html is the fallback. */
+    });
 })();

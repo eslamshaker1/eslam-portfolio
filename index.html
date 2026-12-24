@@ -2,289 +2,222 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio of Eslam Mohamed Shaker Ibrahim, an accounting graduate and data analyst in Egypt. Selected work in audit, accounting systems and business reporting.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Portfolio of Eslam Mohamed Shaker Ibrahim, an accounting graduate and freelance data analyst in Cairo. Selected work in audit, accounting systems and business reporting.">
+  <meta name="theme-color" content="#0a0b0a">
+  <meta name="color-scheme" content="dark">
   <title>Eslam Mohamed Shaker Ibrahim | Accounting &amp; Data Analytics</title>
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Eslam Mohamed Shaker Ibrahim — Accounting &amp; Data Analytics">
+  <meta property="og:description" content="Accounting graduate and freelance data analyst in Cairo. Audit, accounting systems and business reporting in Excel, Power BI and SQL.">
+  <meta property="og:image" content="/assets/portrait.png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-black.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-var.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script defer src="site.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead">
-    <div class="wrap">
-      <div class="topline">
-        <a class="identity" href="#top" aria-label="Portfolio home"><span class="monogram" aria-hidden="true">ES</span><span>Portfolio</span></a>
-        <nav aria-label="Main navigation">
-          <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </div>
-      <div class="hero">
-        <div class="hero-copy">
-        <p class="eyebrow hero-label"><span aria-hidden="true"></span> 6th of October City, Egypt</p>
-        <h1>Eslam Mohamed Shaker Ibrahim</h1>
-        <p class="positioning">Accounting &amp; Finance <span aria-hidden="true">/</span> Data Analytics</p>
-        <ul class="contact-links" aria-label="Contact links">
-          <li><a class="button button-primary" href="mailto:Eslam040170@gmail.com">Email me <span aria-hidden="true">↗</span></a></li>
-          <li><a class="button" href="tel:+201228558915">+20 122 855 8915</a></li>
-          <li><a class="button" href="https://linkedin.com/in/eslammohamed593">LinkedIn <span aria-hidden="true">↗</span></a></li>
-        </ul>
-        </div>
-        <div class="portrait" id="portrait"><img src="assets/eslam-portrait-original.jpg" width="720" height="900" alt="Portrait of Eslam Mohamed Shaker Ibrahim"></div>
-      </div>
-    </div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Eslam Shaker, back to top"><span id="brand-label">eslam</span><span class="dot" aria-hidden="true">.</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="status">
+      <span class="pulse" aria-hidden="true"></span>
+      <span id="availability">Open to work</span>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="clock-wrap"><span class="clock" id="clock">Cairo</span></span>
+    </p>
   </header>
 
-  <!-- Local preview and network-failure snapshot. The hosted page reads content/site.json. -->
-  <main id="main">
-    <div class="wrap">
-      <section class="intro" aria-labelledby="intro-title">
-        <h2 class="eyebrow" id="intro-title">About me</h2>
-        <p>I’m an accounting graduate from Deraya University and a data analyst, currently in the preparatory year for a master’s in accounting at MUST. My experience spans accounts receivable, bank reconciliation and reporting on sales and operations. I use Excel, Power BI and SQL to turn transaction and operating data into reports people can use to make decisions. I’m looking for a role in banking, accounting, finance or data analysis.</p>
-      </section>
+  <section class="hero" aria-labelledby="hero-name">
+    <div class="hero-bg" aria-hidden="true">
+      <p class="hero-word" id="hero-word">PORTFOLIO</p>
+      <div class="hero-glow"></div>
+      <div class="hero-grain"></div>
+    </div>
 
-      <section class="section work" id="work" aria-labelledby="work-title">
-        <div class="section-head">
-          <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
-          <p class="eyebrow">Portfolio</p>
-          <h2 id="work-title">Selected work</h2>
-          <p>Audit, accounting systems and dashboards for business reporting.</p>
+    <div class="hero-stage">
+      <div class="hero-stack hero-stack--left">
+        <article class="card card--chat">
+          <span class="tag" aria-hidden="true">hello</span>
+          <p id="hero-intro">Hi, I&rsquo;m Eslam. I turn transaction data into reports people can act on.</p>
+        </article>
+
+        <div class="caps" id="hero-caps" aria-hidden="true">
+          <span>CLEAN IT.</span><span>MODEL IT.</span><span>REPORT IT.</span>
         </div>
-        <div class="project-grid">
-          <article class="project featured" aria-labelledby="project-astera-audit-pro">
-            <div class="project-body">
-              <p class="eyebrow">Audit &amp; strategic risk</p>
-              <h3 id="project-astera-audit-pro">Astera Audit Pro</h3>
-              <p class="summary">A bilingual platform for enterprise audit and risk analysis.</p>
-              <p>I built Astera to see how financial, economic and business risks affect an overall risk score. I brought together measures like debt and liquidity, supply chain and regulatory risks, and internal controls, then added a risk radar, forecasting and live monitoring in English and Arabic. The view shown here places overall risk in the moderate range.</p>
-              <dl class="metrics astera-metrics" aria-label="Figures shown in the Astera screenshot">
-                <div><dt>Strategic risk</dt><dd>46/100</dd></div>
-                <div><dt>Predictive risk index</dt><dd>48%</dd></div>
-                <div><dt>Financial stability</dt><dd>61%</dd></div>
-              </dl>
-            </div>
-            <div id="screenshot-astera-audit-pro" class="astera-gallery" data-screenshot-slot="astera-audit-pro">
-              <a class="lead-image" href="assets/astera-risk-overview.jpg" aria-label="Open the Astera strategic risk overview screenshot at full size"><img src="assets/astera-risk-overview.jpg" width="1280" height="638" alt="Astera Audit Pro’s strategic risk overview, with the risk score, forecast and stability metrics."></a>
-            </div>
-            <ul class="thumbnails" aria-label="More Astera screenshots">
-              <li><a href="assets/astera-financial-variables.jpg"><img src="assets/astera-financial-variables.jpg" width="1280" height="641" alt=""><span>Financial risk</span></a></li>
-              <li><a href="assets/astera-business-variables.jpg"><img src="assets/astera-business-variables.jpg" width="1280" height="647" alt=""><span>Business factors</span></a></li>
-              <li><a href="assets/astera-economic-indicators.jpg"><img src="assets/astera-economic-indicators.jpg" width="1280" height="640" alt=""><span>Economic indicators</span></a></li>
-            </ul>
-          </article>
 
-          <article class="project with-feature-footer" aria-labelledby="project-point-of-sale-and-payroll">
-            <div class="project-body">
-              <p class="eyebrow">Accounting systems · Excel &amp; VBA</p>
-              <h3 id="project-point-of-sale-and-payroll">Point of sale and payroll</h3>
-              <p class="summary">Two Excel systems for sales and wages.</p>
-              <p>I built a point-of-sale system to track sales, manage inventory and issue receipts automatically. I also built a payroll system to maintain employee records and track pay and deductions. Both systems are in use.</p>
-            </div>
-            <!-- Screenshot: add an img with descriptive alt text inside the slot; the visual summary will hide automatically. -->
-            <div class="project-media" id="screenshot-excel-vba" data-screenshot-slot="excel-vba">
-              <div class="text-strip"><span>Point of sale</span><span>Payroll</span></div>
-            </div>
-          </article>
-
-          <article class="project" aria-labelledby="project-almerry-foundation-for-information-security">
-            <div class="project-body">
-              <p class="eyebrow">Financial reporting · Power BI</p>
-              <h3 id="project-almerry-foundation-for-information-security">Almerry Foundation for Information Security</h3>
-              <p class="summary">A dashboard for transactions, inventory and profit.</p>
-              <p>I brought revenue, expenses, salaries, supplier credit and customer debit balances into one Power BI report. It also tracks inventory and outgoing transactions, so the foundation can review profit after expenses alongside day-to-day activity.</p>
-            </div>
-            <!-- Screenshot: add an img with descriptive alt text inside the slot. -->
-            <div class="project-media" id="screenshot-almerry" data-screenshot-slot="almerry">
-              <dl class="metrics">
-                <div><dt>Transaction volume</dt><dd>569.92K</dd></div>
-                <div><dt>Profit after expenses</dt><dd>490.92K</dd></div>
-                <div><dt>Customers</dt><dd>27</dd></div>
-                <div><dt>Inventory items</dt><dd>51</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="project" aria-labelledby="project-forecast-benefits">
-            <div class="project-body">
-              <p class="eyebrow">Budget &amp; variance analysis · Power BI</p>
-              <h3 id="project-forecast-benefits">Forecast Benefits</h3>
-              <p class="summary">A portfolio view of forecast costs, benefits and budget variances.</p>
-              <p>I compared forecast costs against the baseline, flagged projects over and under budget, and tracked forecast benefits by alignment level. I broke down capital costs, expenses and labour. Labour and expenses were the main cost drivers, and Active Directory Integration was the furthest over budget.</p>
-            </div>
-            <!-- Screenshot: add an img with descriptive alt text inside the slot. -->
-            <div class="project-media" id="screenshot-forecast-benefits" data-screenshot-slot="forecast-benefits">
-              <dl class="metrics">
-                <div><dt>Forecast benefit</dt><dd>1.4B</dd></div>
-                <div><dt>Forecast cost</dt><dd>956M</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="project" aria-labelledby="project-saas-performance">
-            <div class="project-body">
-              <p class="eyebrow">Subscription analytics</p>
-              <h3 id="project-saas-performance">SaaS performance</h3>
-              <p class="summary">Monthly recurring revenue, churn and customer trends in one view.</p>
-              <p>I built a dashboard that puts recurring revenue growth and expansion revenue next to customer counts, churn and retention. It makes it possible to see that monthly recurring revenue grew while gross volume fell by 10%.</p>
-            </div>
-            <!-- Screenshot: add an img with descriptive alt text inside the slot. -->
-            <div class="project-media" id="screenshot-saas-performance" data-screenshot-slot="saas-performance">
-              <dl class="metrics">
-                <div><dt>Gross volume</dt><dd>$470.8K</dd></div>
-                <div><dt>MRR growth</dt><dd>$479.5K</dd></div>
-                <div><dt>Active customers</dt><dd>94,990</dd></div>
-                <div><dt>Churn</dt><dd>50.65%</dd></div>
-                <div><dt>Revenue retention</dt><dd>43.42%</dd></div>
-                <div><dt>Expansion revenue</dt><dd>$208.2K</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="project" aria-labelledby="project-performance-of-medicine">
-            <div class="project-body">
-              <p class="eyebrow">Commercial reporting</p>
-              <h3 id="project-performance-of-medicine">Performance of Medicine</h3>
-              <p class="summary">Pharmaceutical sales and market expansion by destination.</p>
-              <p>I built a dashboard to compare pharmaceutical revenue by brand, company and destination country. It tracks expansion across markets and shows Lyrica as the top brand by revenue.</p>
-            </div>
-            <!-- Screenshot: add an img with descriptive alt text inside the slot. -->
-            <div class="project-media" id="screenshot-performance-of-medicine" data-screenshot-slot="performance-of-medicine">
-              <dl class="metrics">
-                <div><dt>Lyrica revenue</dt><dd>193M</dd></div>
-                <div><dt>Average revenue</dt><dd>103.17K</dd></div>
-                <div><dt>Countries</dt><dd>59</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="project" aria-labelledby="project-hr-attrition-analytics">
-            <div class="project-body">
-              <p class="eyebrow">Workforce reporting · Power BI</p>
-              <h3 id="project-hr-attrition-analytics">HR attrition analytics</h3>
-              <p class="summary">A breakdown of employee departures across workforce groups.</p>
-              <p>I built a Power BI dashboard to answer where departures were concentrated. It breaks down attrition by department, salary band, ethnicity and distance from work, so HR can compare groups without relying on a single overall count.</p>
-            </div>
-            <!-- Screenshot: add an img with descriptive alt text inside the slot. -->
-            <div class="project-media" id="screenshot-hr-attrition" data-screenshot-slot="hr-attrition">
-              <dl class="metrics">
-                <div><dt>Employees</dt><dd>1,470</dd></div>
-                <div><dt>Leavers</dt><dd>237</dd></div>
-                <div><dt>Average age</dt><dd>29</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="project wide" aria-labelledby="project-tagiin-digital-transformation">
-            <div class="project-body">
-              <p class="eyebrow">Restaurant operations</p>
-              <h3 id="project-tagiin-digital-transformation">Tagiin digital transformation</h3>
-              <p class="summary">Online ordering and operating tools for a traditional restaurant.</p>
-              <p>I built an ordering website for Tagiin and added AI automation for daily tasks, a CRM for customer records and analytics for performance tracking. I presented the work at Deraya University as a case study in bringing a restaurant’s operations online.</p>
-            </div>
-            <!-- Screenshot: add an img with descriptive alt text inside the slot. -->
-            <div class="project-media" id="screenshot-tagiin" data-screenshot-slot="tagiin">
-              <div class="text-strip"><span>Online ordering</span><span>Automation</span><span>CRM</span><span>Analytics</span></div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <div class="career">
-        <section class="section experience" id="experience" aria-labelledby="experience-title">
-          <div class="section-head">
-            <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12h18"/></svg></span>
-          <p class="eyebrow">Career</p>
-            <h2 id="experience-title">Experience</h2>
-          </div>
-          <ol class="timeline">
-            <li>
-              <p class="role-date">Jan 2026 to present</p>
-              <h3>Freelance Data Analyst</h3>
-              <p class="employer">Mostaql · Remote</p>
-              <p>Delivered 10 paid data cleaning, analysis and Power BI projects. Worked directly with clients from requirements through presentation and sign-off.</p>
-            </li>
-            <li>
-              <p class="role-date">Aug 2025 to May 2026</p>
-              <h3>Data Analyst</h3>
-              <p class="employer">Ashraf El Meery Office · Asyut, Egypt</p>
-              <p>Prepared three management reports a month on sales and operations. Reviewed the metrics to identify areas that needed attention.</p>
-            </li>
-            <li>
-              <p class="role-date">Oct 2024 to Oct 2025</p>
-              <h3>Data Analyst</h3>
-              <p class="employer">KD Cow (Kuwaiti Dairy Company) · Al-Sulaibiya, Kuwait</p>
-              <p>Analysed production and sales data and prepared sales reports. Used Power BI dashboards to track departmental KPIs for management.</p>
-            </li>
-            <li>
-              <p class="role-date">May 2024 to Aug 2024</p>
-              <h3>Accounts Receivable Intern</h3>
-              <p class="employer">InterContinental Hotels &amp; Resorts · Cairo, Egypt</p>
-              <p>Handled receivables, bank reconciliations and invoice review across three hotel properties. Monitored customer accounts and supported transaction reporting in Oracle.</p>
-            </li>
-          </ol>
-          <div class="training">
-            <h3 class="eyebrow">Training</h3>
-            <ul>
-              <li><span>Egyptian Banking Institute</span><time datetime="2024-09">Sep to Oct 2024</time></li>
-              <li><span>CIB Egypt</span><time datetime="2023-06">Jun 2023</time></li>
-              <li><span>Al Nowais Investments</span><time datetime="2023-01">Jan 2023</time></li>
-            </ul>
-          </div>
-        </section>
-
-        <div class="credentials">
-          <section class="section" id="skills" aria-labelledby="skills-title">
-            <div class="section-head">
-              <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></span>
-          <p class="eyebrow">Capabilities</p>
-              <h2 id="skills-title">Skills</h2>
-            </div>
-            <dl class="skill-list">
-              <div><dt>Accounting &amp; audit</dt><dd>Financial and cost accounting, accounts receivable, bank and account reconciliation, financial reporting and analysis, budgeting, variance analysis and strategic risk analysis.</dd></div>
-              <div><dt>Data &amp; tools</dt><dd>Advanced Excel, VBA, Power BI, SQL, SPSS, data cleaning, dashboard design and reporting.</dd></div>
-              <div><dt>Systems</dt><dd>Oracle (used in my hospitality internship), Odoo (university training) and accounting information systems.</dd></div>
-            </dl>
-          </section>
-          <section class="section" id="education" aria-labelledby="education-title">
-            <div class="section-head">
-              <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5 12 4l9.5 4.5L12 13 2.5 8.5Z"/><path d="M6 10.6V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.4"/></svg></span>
-          <p class="eyebrow">Academic background</p>
-              <h2 id="education-title">Education</h2>
-            </div>
-            <div class="degrees">
-            <div class="degree">
-              <h3>Master’s Preparation in Accounting</h3>
-              <p>Misr University for Science and Technology (MUST)</p>
-              <p class="role-date">Since Oct 2026</p>
-            </div>
-            <div class="degree">
-              <h3>BBA in Accounting</h3>
-              <p>Deraya University · Faculty of Business Administration</p>
-              <p class="role-date">Jul 2026</p>
-              <p class="grade">Very Good · GPA 3.35/4.00</p>
-              <p class="degree-project">Graduation project: <a href="#project-astera-audit-pro">Astera Audit Pro</a></p>
-            </div>
-            </div>
-          </section>
+        <div class="hero-cta">
+          <a class="cta" href="#work"><span id="cta-label">See selected work</span> <span class="arrow" aria-hidden="true">&#8599;</span></a>
+          <a class="ghost" href="mailto:Eslam040170@gmail.com" id="cta-secondary">Start a project</a>
         </div>
       </div>
+
+      <figure class="hero-portrait" id="portrait">
+        <img src="assets/portrait.png" width="1200" height="1600" alt="Portrait of Eslam Mohamed Shaker Ibrahim">
+      </figure>
+
+      <div class="hero-stack hero-stack--right">
+        <article class="card card--like">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 22H4a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h3"/><path d="M7 12l3.4-8.1A2 2 0 0 1 12.2 2h.4a2 2 0 0 1 2 2.3L14 9h5.3a2.4 2.4 0 0 1 2.4 2.9l-1.3 6.4A3 3 0 0 1 17.3 21H7z"/></svg>
+          <div>
+            <span class="count" id="counter-value">10</span>
+            <span class="label" id="counter-label">projects delivered</span>
+          </div>
+        </article>
+
+        <aside class="sticky" id="hero-note">
+          <strong>Open to roles</strong>
+          Cairo &middot; accounting &amp; data
+        </aside>
+      </div>
+
+      <div class="cursor cursor--a" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 8-6 1.4L9.6 19z"/></svg>
+        <span>eslam</span>
+      </div>
+      <div class="cursor cursor--b" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 8-6 1.4L9.6 19z"/></svg>
+        <span>hiring</span>
+      </div>
     </div>
+
+    <div class="hero-foot">
+      <div>
+        <p class="eyebrow" id="hero-location">Cairo, Egypt &mdash; available for work</p>
+        <h1 id="hero-name">Eslam Mohamed Shaker Ibrahim</h1>
+        <p class="role" id="hero-role">Accounting &amp; Finance / Data Analytics</p>
+      </div>
+      <a class="scroll" href="#about">Scroll
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <main id="main">
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">01 &mdash; About</p>
+          <h2 id="about-title">Accounting graduate, data analyst.</h2>
+        </div>
+        <p class="about-text" id="about-text">I&rsquo;m an accounting graduate from Deraya University, where I finished with a 3.35/4.00 GPA, and I&rsquo;m now in the preparatory year of an accounting master&rsquo;s at MUST in Cairo. I work as a freelance data analyst on Mostaql: I take a client&rsquo;s transaction and operating data, clean it, model it and hand back a report they can act on. Excel, Power BI and SQL are where I do most of that work. I&rsquo;m looking for a role in banking, accounting, finance or data analysis.</p>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">02 &mdash; Portfolio</p>
+          <h2 id="work-title">Selected work</h2>
+          <p class="lede">Audit, accounting systems and dashboards, built for decisions.</p>
+        </div>
+        <div class="projects" id="projects"></div>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">03 &mdash; Career</p>
+          <h2 id="experience-title">Experience</h2>
+        </div>
+        <div class="split">
+          <div>
+            <p class="group-label">Employment</p>
+            <div id="employment"></div>
+            <p class="note-line" id="employment-note">This is my only employment. Everything under training and internships was a placement, not a job.</p>
+          </div>
+          <div>
+            <p class="group-label">Training and internships</p>
+            <div id="placements"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">04 &mdash; Capabilities</p>
+          <h2 id="skills-title">Skills</h2>
+        </div>
+        <ul class="chips" id="chips"></ul>
+        <div class="skill-grid" id="skill-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">05 &mdash; Academic</p>
+          <h2 id="education-title">Education</h2>
+        </div>
+        <div class="edu-grid" id="edu-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="certifications" aria-labelledby="certs-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">06 &mdash; Courses</p>
+          <h2 id="certs-title">Certifications</h2>
+        </div>
+        <ul class="certs" id="certs"></ul>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <p class="eyebrow">07 &mdash; Contact</p>
+            <h2 id="contact-title">Let&rsquo;s talk.</h2>
+            <p class="lede" id="contact-line">Open to roles in banking, accounting, finance and data analysis.</p>
+            <div class="contact-links" id="contact-links"></div>
+          </div>
+          <aside class="contact-card" aria-label="Availability and focus">
+            <dl>
+              <div><dt>Based in</dt><dd>Cairo, Egypt</dd></div>
+              <div><dt>Availability</dt><dd><span class="live-dot" aria-hidden="true"></span>Open to work</dd></div>
+              <div><dt>Focus</dt><dd>Accounting, finance and data analysis</dd></div>
+              <div><dt>Freelance</dt><dd>Mostaql &middot; 10 projects delivered</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer id="contact" class="footer" aria-labelledby="contact-title">
-    <div class="wrap footer-inner">
-      <div>
-        <p class="eyebrow">Contact</p>
-        <h2 id="contact-title">Eslam Mohamed Shaker Ibrahim</h2>
-        <p>Open to roles in banking, accounting, finance and data analysis.</p>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <p>&copy; <span id="year">2026</span> Eslam Mohamed Shaker Ibrahim</p>
+        <p><a href="#top">Back to top &uarr;</a></p>
       </div>
-      <address>
-        <a href="mailto:Eslam040170@gmail.com">Eslam040170@gmail.com</a>
-        <a href="tel:+201228558915">+20 122 855 8915</a>
-        <a href="https://linkedin.com/in/eslammohamed593">LinkedIn <span aria-hidden="true">↗</span></a>
-      </address>
     </div>
   </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Eslam Mohamed Shaker Ibrahim",
+    "jobTitle": "Freelance Data Analyst",
+    "address": { "@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Deraya University" },
+      { "@type": "CollegeOrUniversity", "name": "Misr University for Science and Technology" }
+    ],
+    "knowsAbout": ["Financial reporting", "Reconciliation", "Power BI", "SQL", "Advanced Excel", "SPSS"],
+    "url": "https://acc-eslam-shaker.pages.dev/",
+    "sameAs": ["https://linkedin.com/in/eslammohamed593"]
+  }
+  </script>
 </body>
 </html>

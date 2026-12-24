@@ -1,114 +1,158 @@
 {
   "settings": {
     "name": "Eslam Mohamed Shaker Ibrahim",
+    "short_name": "Eslam Shaker",
     "positioning": "Accounting & Finance / Data Analytics",
-    "location": "6th of October City, Egypt",
-    "portrait": "/assets/eslam-portrait-original.jpg",
-    "about": "I’m an accounting graduate from Deraya University and a data analyst, currently in the preparatory year for a master’s in accounting at MUST. My experience spans accounts receivable, bank reconciliation and reporting on sales and operations. I use Excel, Power BI and SQL to turn transaction and operating data into reports people can use to make decisions. I’m looking for a role in banking, accounting, finance or data analysis.",
+    "location": "Cairo, Egypt",
+    "availability": "Open to work",
+    "hero_word": "PORTFOLIO",
+    "portrait": "/assets/portrait.png",
+    "portrait_fallback": "/assets/eslam-portrait-original.jpg",
+    "hero_intro": "Hi, I'm Eslam. I turn transaction data into reports people can act on.",
+    "hero_caps": [
+      "CLEAN IT.",
+      "MODEL IT.",
+      "REPORT IT."
+    ],
+    "hero_counter": {
+      "value": "10",
+      "label": "projects delivered"
+    },
+    "hero_note": "Open to roles",
+    "hero_note_body": "Cairo · accounting & data",
+    "hero_cta_label": "See selected work",
+    "hero_secondary_label": "Start a project",
+    "about": "I'm an accounting graduate from Deraya University, where I finished with a 3.35/4.00 GPA, and I'm now in the preparatory year of an accounting master's at MUST in Cairo. I work as a freelance data analyst on Mostaql: I take a client's transaction and operating data, clean it, model it and hand back a report they can act on. Excel, Power BI and SQL are where I do most of that work. I'm looking for a role in banking, accounting, finance or data analysis.",
+    "about_label": "01 — About",
     "contact_line": "Open to roles in banking, accounting, finance and data analysis.",
     "contact": {
       "email": "Eslam040170@gmail.com",
       "phone": "+20 122 855 8915",
       "linkedin": "https://linkedin.com/in/eslammohamed593"
     },
-    "experience": [
+    "employment": [
       {
         "role": "Freelance Data Analyst",
-        "period": "Jan 2026 to present",
         "employer": "Mostaql · Remote",
-        "description": "Delivered 10 paid data cleaning, analysis and Power BI projects. Worked directly with clients from requirements through presentation and sign-off."
-      },
-      {
-        "role": "Data Analyst",
-        "period": "Aug 2025 to May 2026",
-        "employer": "Ashraf El Meery Office · Asyut, Egypt",
-        "description": "Prepared three management reports a month on sales and operations. Reviewed the metrics to identify areas that needed attention."
-      },
-      {
-        "role": "Data Analyst",
-        "period": "Oct 2024 to Oct 2025",
-        "employer": "KD Cow (Kuwaiti Dairy Company) · Al-Sulaibiya, Kuwait",
-        "description": "Analysed production and sales data and prepared sales reports. Used Power BI dashboards to track departmental KPIs for management."
-      },
-      {
-        "role": "Accounts Receivable Intern",
-        "period": "May 2024 to Aug 2024",
-        "employer": "InterContinental Hotels & Resorts · Cairo, Egypt",
-        "description": "Handled receivables, bank reconciliations and invoice review across three hotel properties. Monitored customer accounts and supported transaction reporting in Oracle."
+        "period": "Jan 2026 to present",
+        "description": "Ten paid data cleaning, analysis and Power BI projects, each taken from the client's brief through to the finished report and sign-off."
       }
     ],
-    "training": [
+    "employment_note": "This is my only employment. Everything under training and internships was a placement, not a job.",
+    "placements": [
       {
-        "title": "Egyptian Banking Institute",
-        "period": "Sep to Oct 2024"
+        "role": "Data analysis training placement",
+        "employer": "Ashraf El Meery Office · Asyut, Egypt",
+        "period": "Aug 2025 to May 2026",
+        "description": "Prepared three management reports a month on sales and operations, and reviewed the metrics to flag what needed attention."
       },
       {
-        "title": "CIB Egypt",
-        "period": "Jun 2023"
+        "role": "Data analysis training placement",
+        "employer": "KD Cow (Kuwaiti Dairy Company) · Al-Sulaibiya, Kuwait",
+        "period": "Oct 2024 to Oct 2025",
+        "description": "Analysed production and sales data and built Power BI dashboards that tracked departmental KPIs for management."
       },
       {
-        "title": "Al Nowais Investments",
-        "period": "Jan 2023"
+        "role": "Accounts receivable internship",
+        "employer": "InterContinental Hotels & Resorts · Cairo, Egypt",
+        "period": "May 2024 to Aug 2024",
+        "description": "Handled receivables, bank reconciliations and invoice review across three hotel properties, and supported transaction reporting in Oracle."
       }
+    ],
+    "skill_chips": [
+      "Advanced Excel",
+      "Power BI",
+      "SQL",
+      "Financial reporting",
+      "Reconciliation",
+      "SPSS"
     ],
     "skills": [
       {
-        "title": "Accounting & audit",
-        "description": "Financial and cost accounting, accounts receivable, bank and account reconciliation, financial reporting and analysis, budgeting, variance analysis and strategic risk analysis."
+        "title": "Analysis and reporting",
+        "description": "Financial reporting, reconciliation, variance analysis, budgeting and management reporting."
       },
       {
-        "title": "Data & tools",
-        "description": "Advanced Excel, VBA, Power BI, SQL, SPSS, data cleaning, dashboard design and reporting."
+        "title": "Tools",
+        "description": "Advanced Excel including VBA, Power BI, SQL and SPSS."
       },
       {
-        "title": "Systems",
-        "description": "Oracle (used in my hospitality internship), Odoo (university training) and accounting information systems."
+        "title": "Accounting and systems",
+        "description": "Financial and cost accounting, accounts receivable, audit and strategic risk analysis, Oracle and Odoo."
       }
     ],
     "education": [
       {
-        "title": "Master’s Preparation in Accounting",
-        "school": "Misr University for Science and Technology (MUST)",
-        "period": "Since Oct 2026"
+        "title": "Preparatory year, Accounting master's",
+        "school": "Misr University for Science and Technology (MUST) · Cairo",
+        "period": "Since Oct 2026",
+        "grade": "",
+        "project": "",
+        "note": "Preparatory year before the master's coursework."
       },
       {
         "title": "BBA in Accounting",
         "school": "Deraya University · Faculty of Business Administration",
-        "period": "Jul 2026",
-        "grade": "Very Good · GPA 3.35/4.00",
-        "project": "Astera Audit Pro"
+        "period": "Graduated Jul 2026",
+        "grade": "GPA 3.35 / 4.00",
+        "project": "Astera Audit Pro",
+        "note": "Graduation project: Astera Audit Pro, designed and built by me."
+      }
+    ],
+    "certifications": [
+      {
+        "title": "Strategic course",
+        "provider": "Nasser Higher Military Academy",
+        "period": "Dec 2026"
+      },
+      {
+        "title": "Power BI",
+        "provider": "Deraya Academy",
+        "period": "Aug 2024"
+      },
+      {
+        "title": "Financial analysis",
+        "provider": "Egyptian Banking Institute",
+        "period": "Aug 2024"
+      },
+      {
+        "title": "Data Analytics",
+        "provider": "IBM",
+        "period": "Mar 2024"
+      },
+      {
+        "title": "Data Analytics",
+        "provider": "Google",
+        "period": "Oct 2023"
       }
     ],
     "headings": {
-      "about": "About me",
+      "about": "About",
       "work": "Selected work",
-      "work_intro": "Audit, accounting systems and dashboards for business reporting.",
+      "work_intro": "Audit, accounting systems and dashboards, built for decisions.",
       "experience": "Experience",
-      "training": "Training",
+      "placements": "Training and internships",
       "skills": "Skills",
       "education": "Education",
+      "certifications": "Certifications",
       "contact": "Contact",
-      "site_label": "Portfolio",
+      "site_label": "eslam",
       "navigation_work": "Work",
-      "navigation_experience": "Experience",
+      "navigation_about": "About",
       "navigation_contact": "Contact",
-      "work_label": "Portfolio",
-      "experience_label": "Career",
-      "skills_label": "Capabilities",
-      "education_label": "Academic background",
       "email_button": "Email me"
     },
-    "meta_description": "Portfolio of Eslam Mohamed Shaker Ibrahim, an accounting graduate and data analyst in Egypt. Selected work in audit, accounting systems and business reporting."
+    "meta_description": "Portfolio of Eslam Mohamed Shaker Ibrahim, an accounting graduate and freelance data analyst in Cairo. Selected work in audit, accounting systems and business reporting."
   },
   "projects": [
     {
       "title": "Astera Audit Pro",
       "category": "Audit & strategic risk",
       "summary": "A bilingual platform for enterprise audit and risk analysis.",
-      "body": "I built Astera to see how financial, economic and business risks affect an overall risk score. I brought together measures like debt and liquidity, supply chain and regulatory risks, and internal controls, then added a risk radar, forecasting and live monitoring in English and Arabic. The view shown here places overall risk in the moderate range.",
+      "body": "I built Astera to see how financial, economic and business risks add up to an overall risk score. I brought together measures like debt and liquidity, supply chain and regulatory risk, and internal controls, then added a risk radar, forecasting and live monitoring in English and Arabic. The view shown here places overall risk in the moderate range.",
       "featured": true,
       "image": "/assets/astera-risk-overview.jpg",
-      "image_alt": "Astera Audit Pro’s strategic risk overview, with the risk score, forecast and stability metrics.",
+      "image_alt": "Astera Audit Pro's strategic risk overview, with the risk score, forecast and stability metrics.",
       "gallery": [
         {
           "image": "/assets/astera-financial-variables.jpg",
@@ -142,7 +186,7 @@
       "title": "Point of sale and payroll",
       "category": "Accounting systems · Excel & VBA",
       "summary": "Two Excel systems for sales and wages.",
-      "body": "I built a point-of-sale system to track sales, manage inventory and issue receipts automatically. I also built a payroll system to maintain employee records and track pay and deductions. Both systems are in use.",
+      "body": "I built a point-of-sale system to track sales, manage inventory and issue receipts automatically. I also built a payroll system to keep employee records and track pay and deductions. Both systems are in use.",
       "labels": [
         "Point of sale",
         "Payroll"
@@ -244,7 +288,7 @@
       "title": "HR attrition analytics",
       "category": "Workforce reporting · Power BI",
       "summary": "A breakdown of employee departures across workforce groups.",
-      "body": "I built a Power BI dashboard to answer where departures were concentrated. It breaks down attrition by department, salary band, ethnicity and distance from work, so HR can compare groups without relying on a single overall count.",
+      "body": "I built a Power BI dashboard to answer where departures were concentrated. It breaks attrition down by department, salary band, ethnicity and distance from work, so HR can compare groups instead of relying on one overall count.",
       "metrics": [
         {
           "label": "Employees",
@@ -264,7 +308,7 @@
       "title": "Tagiin digital transformation",
       "category": "Restaurant operations",
       "summary": "Online ordering and operating tools for a traditional restaurant.",
-      "body": "I built an ordering website for Tagiin and added AI automation for daily tasks, a CRM for customer records and analytics for performance tracking. I presented the work at Deraya University as a case study in bringing a restaurant’s operations online.",
+      "body": "I built an ordering website for Tagiin and added automation for daily tasks, a CRM for customer records and analytics for performance tracking. I presented the work at Deraya University as a case study in bringing a restaurant's operations online.",
       "labels": [
         "Online ordering",
         "Automation",
